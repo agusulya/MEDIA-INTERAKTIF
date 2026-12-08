@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Menyusun Kalimat - Edukasi Kelas 2 SD</title>
+
+  <!-- Google Fonts: Fredoka & Comic Neue -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Fredoka:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --sky-bg: #e6f6ff;
+      --sky-accent: #38bdf8;
+      --sky-dark: #0284c7;
+      --sun-light: #fff7cc;
+      --sun-main: #ffd43b;
+      --sun-dark: #eab308;
+      --leaf-light: #dcfce7;
+      --leaf-main: #4ade80;
+      --leaf-dark: #16a34a;
+      --coral-light: #ffe4e6;
+      --coral-main: #fb7185;
+      --coral-dark: #e11d48;
+      --lavender-light: #f3e8ff;
+      --lavender-main: #c084fc;
+      --ink: #1e293b;
+      --muted: #475569;
+      --white: #ffffff;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --radius-sm: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Fredoka', 'Comic Neue', 'Comic Sans MS', 'Segoe UI', sans-serif;
+      color: var(--ink);
+      background-color: var(--sky-bg);
+      background-image:
+        radial-gradient(circle at 12% 16%, rgba(255, 212, 59, 0.35) 0%, transparent 24%),
+        radial-gradient(circle at 88% 18%, rgba(74, 222, 128, 0.28) 0%, transparent 26%),
+        radial-gradient(circle at 82% 85%, rgba(56, 189, 248, 0.25) 0%, transparent 28%),
+        radial-gradient(#bae6fd 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    /* Confetti & Star Layer */
+    #celebration-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* App Shell */
+    .app-container {
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Sound Toggle Floating Button */
+    .top-utility {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    .sound-btn {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      background: var(--white);
+      color: var(--ink);
+      border: 3px solid #fde047;
+      border-radius: 999px;
+      padding: 8px 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #eab308;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .sound-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #eab308;
+    }
+
+    /* Main Card */
+    .card-panel {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 5px solid #bae6fd;
+      box-shadow: 0 14px 35px rgba(2, 132, 199, 0.12), 0 8px 0 #7dd3fc;
+      padding: 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ==================== START SCREEN ==================== */
+    .start-hero {
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--sun-light);
+      color: #a16207;
+      border: 2px solid var(--sun-main);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero-mascot {
+      font-size: 4.5rem;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: floatBob 2.8s ease-in-out infinite;
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: var(--sky-dark);
+      text-shadow: 2px 2px 0 #e0f2fe;
+    }
+
+    .hero-subtitle {
+      font-family: 'Comic Neue', 'Fredoka', sans-serif;
+      font-size: clamp(1.1rem, 2.6vw, 1.3rem);
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+
+    .name-box {
+      max-width: 420px;
+      margin: 0 auto 24px;
+      text-align: left;
+      background: #f8fafc;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 3px dashed #93c5fd;
+    }
+
+    .name-label {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--sky-dark);
+      margin-bottom: 8px;
+    }
+
+    .name-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1.2rem;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: 16px;
+      border: 3px solid #cbd5e1;
+      outline: none;
+      color: var(--ink);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .name-input:focus {
+      border-color: var(--sky-accent);
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.25);
+    }
+
+    .mini-tips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .tip-pill {
+      background: var(--leaf-light);
+      color: #166534;
+      border: 2px solid #86efac;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    /* Tactile Big Buttons */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.25rem;
+      border: none;
+      border-radius: 22px;
+      padding: 15px 28px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 58px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(4px);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      color: var(--white);
+      border: 3px solid #16a34a;
+      box-shadow: 0 6px 0 #15803d;
+      font-size: 1.4rem;
+      padding: 16px 38px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 2px 0 #15803d;
+    }
+
+    .btn-check {
+      background: linear-gradient(180deg, #38bdf8 0%, #0ea5e9 100%);
+      color: var(--white);
+      border: 3px solid #0284c7;
+      box-shadow: 0 6px 0 #0369a1;
+      flex: 1 1 220px;
+    }
+
+    .btn-check:active:not(:disabled) {
+      box-shadow: 0 2px 0 #0369a1;
+    }
+
+    .btn-clear {
+      background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+      color: #854d0e;
+      border: 3px solid #eab308;
+      box-shadow: 0 6px 0 #ca8a04;
+      flex: 0 1 190px;
+    }
+
+    .btn-clear:active:not(:disabled) {
+      box-shadow: 0 2px 0 #ca8a04;
+    }
+
+    .btn-next {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      color: var(--white);
+      border: 3px solid #16a34a;
+      box-shadow: 0 6px 0 #15803d;
+      width: 100%;
+      margin-top: 12px;
+      font-size: 1.3rem;
+      animation: popIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-next:active:not(:disabled) {
+      box-shadow: 0 2px 0 #15803d;
+    }
+
+    /* ==================== GAME SCREEN ==================== */
+    .game-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-pill {
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 3px solid #7dd3fc;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .score-pill {
+      background: var(--sun-light);
+      color: #a16207;
+      border: 3px solid var(--sun-main);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.25s ease;
+    }
+
+    .score-pill.bump {
+      transform: scale(1.18);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, #4ade80, #38bdf8, #facc15);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Picture Hint Box */
+    .clue-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef9c3 55%, #ecfdf5 100%);
+      border: 4px solid #fde047;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 0 #fde68a;
+    }
+
+    .clue-label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #a16207;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .clue-emojis {
+      font-size: clamp(2.8rem, 7vw, 4rem);
+      line-height: 1.15;
+      letter-spacing: 6px;
+      margin: 4px 0;
+      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.08));
+    }
+
+    .clue-caption {
+      font-family: 'Comic Neue', 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      color: #475569;
+      margin: 4px 0 0;
+    }
+
+    /* Answer & Bank Sections */
+    .zone-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 0 8px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .answer-zone {
+      min-height: 102px;
+      background: #f0f9ff;
+      border: 4px dashed #7dd3fc;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .answer-zone.has-items {
+      border-style: solid;
+      background: #f8fdff;
+    }
+
+    .answer-zone.correct-state {
+      background: #dcfce7;
+      border-color: #22c55e;
+      border-style: solid;
+    }
+
+    .answer-zone.wrong-state {
+      background: #fff1f2;
+      border-color: #fb7185;
+      border-style: solid;
+      animation: shakeGentle 0.45s ease;
+    }
+
+    .answer-placeholder {
+      color: #64748b;
+      font-size: 1.1rem;
+      font-family: 'Comic Neue', 'Fredoka', sans-serif;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .word-bank-zone {
+      min-height: 98px;
+      background: #f0fdf4;
+      border: 3px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* Word Tiles */
+    .word-chip {
+      font-family: 'Fredoka', 'Comic Neue', sans-serif;
+      font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+      font-weight: 600;
+      padding: 12px 22px;
+      min-height: 54px;
+      border-radius: 18px;
+      cursor: pointer;
+      border: 3px solid;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+      touch-action: manipulation;
+      animation: popIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    .word-chip:active {
+      transform: translateY(3px) scale(0.97);
+    }
+
+    /* Pastel Palette Variants for Word Bank Chips */
+    .chip-color-0 {
+      background: #fff9db;
+      border-color: #facc15;
+      color: #713f12;
+      box-shadow: 0 5px 0 #eab308;
+    }
+    .chip-color-1 {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0c4a6e;
+      box-shadow: 0 5px 0 #0284c7;
+    }
+    .chip-color-2 {
+      background: #dcfce7;
+      border-color: #4ade80;
+      color: #14532d;
+      box-shadow: 0 5px 0 #16a34a;
+    }
+    .chip-color-3 {
+      background: #fce7f3;
+      border-color: #f472b6;
+      color: #831843;
+      box-shadow: 0 5px 0 #db2777;
+    }
+    .chip-color-4 {
+      background: #f3e8ff;
+      border-color: #c084fc;
+      color: #581c87;
+      box-shadow: 0 5px 0 #9333ea;
+    }
+
+    /* Word chips placed inside Answer Box */
+    .word-chip.in-answer {
+      background: #ffffff;
+      border-color: #38bdf8;
+      color: #0f172a;
+      box-shadow: 0 5px 0 #7dd3fc;
+    }
+
+    .answer-zone.correct-state .word-chip.in-answer {
+      background: #ffffff;
+      border-color: #22c55e;
+      color: #14532d;
+      box-shadow: 0 5px 0 #4ade80;
+      cursor: default;
+    }
+
+    /* Hint Highlight for First Capital Word / Punctuation */
+    .word-chip.hint-glow {
+      background: #fef08a !important;
+      border-color: #f59e0b !important;
+      color: #78350f !important;
+      box-shadow: 0 0 0 5px rgba(251, 191, 36, 0.45), 0 5px 0 #d97706 !important;
+      animation: hintPulse 1s ease-in-out infinite;
+    }
+
+    .hint-badge {
+      position: absolute;
+      top: -12px;
+      right: -8px;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+      white-space: nowrap;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: scale(0.75);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes shakeGentle {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    /* Action Buttons Row */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: none;
+      text-align: center;
+      animation: popIn 0.25s ease;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.success {
+      background: #dcfce7;
+      border: 3px solid #22c55e;
+      color: #14532d;
+    }
+
+    .feedback-box.error {
+      background: #fff7ed;
+      border: 3px solid #fb923c;
+      color: #9a3412;
+    }
+
+    .feedback-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .feedback-detail {
+      font-family: 'Comic Neue', 'Fredoka', sans-serif;
+      font-size: 1.12rem;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .sentence-preview {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #86efac;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #166534;
+    }
+
+    /* ==================== END SCREEN (CERTIFICATE) ==================== */
+    .certificate-frame {
+      background: linear-gradient(180deg, #fffdf0 0%, #ffffff 55%, #f0fdf4 100%);
+      border: 6px solid #facc15;
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 0 0 4px #fef08a;
+    }
+
+    .cert-ribbon {
+      font-size: 4rem;
+      line-height: 1;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: floatBob 2.6s ease-in-out infinite;
+    }
+
+    .cert-label {
+      display: inline-block;
+      background: #fef08a;
+      color: #854d0e;
+      border: 2px solid #eab308;
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .cert-heading {
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      color: var(--sky-dark);
+      margin: 4px 0 8px;
+    }
+
+    .cert-sub {
+      font-family: 'Comic Neue', 'Fredoka', sans-serif;
+      font-size: 1.15rem;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .cert-student-name {
+      font-size: clamp(1.8rem, 4.5vw, 2.5rem);
+      font-weight: 700;
+      color: #15803d;
+      background: #dcfce7;
+      border: 3px dashed #4ade80;
+      border-radius: 20px;
+      padding: 10px 24px;
+      display: inline-block;
+      margin: 6px 0 18px;
+    }
+
+    .cert-stars-box {
+      background: #fffbeb;
+      border: 3px solid #fde047;
+      border-radius: 22px;
+      padding: 16px 20px;
+      max-width: 440px;
+      margin: 0 auto 20px;
+    }
+
+    .cert-stars-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #b45309;
+      margin-bottom: 6px;
+    }
+
+    .cert-star-row {
+      font-size: 1.65rem;
+      letter-spacing: 3px;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .cert-message {
+      font-family: 'Comic Neue', 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+      max-width: 520px;
+      margin: 0 auto 24px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 560px) {
+      .card-panel {
+        padding: 20px 14px;
+      }
+
+      .word-chip {
+        padding: 10px 16px;
+        min-height: 48px;
+      }
+
+      .btn {
+        font-size: 1.12rem;
+        padding: 13px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <div class="app-container">
+    <div class="top-utility">
+      <button id="soundToggleBtn" class="sound-btn" type="button" aria-pressed="true">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">Suara Aktif</span>
+      </button>
+    </div>
+
+    <main class="card-panel">
+      <!-- ==================== 1. HALAMAN AWAL ==================== -->
+      <section id="startScreen" class="screen active" aria-labelledby="appTitle">
+        <div class="start-hero">
+          <div class="hero-badge">Kelas 2 SD • Belajar Bahasa Indonesia</div>
+          <div class="hero-mascot" aria-hidden="true">🦉📚✨</div>
+          <h1 id="appTitle" class="hero-title">Petualangan Menyusun Kalimat</h1>
+          <p class="hero-subtitle">
+            Ayo bantu Bibo si Burung Hantu menyusun kata-kata acak menjadi kalimat yang rapi dan benar!
+          </p>
+
+          <div class="name-box">
+            <label for="studentNameInput" class="name-label">Nama Siswa (Opsional):</label>
+            <input
+              id="studentNameInput"
+              class="name-input"
+              type="text"
+              maxlength="30"
+              placeholder="Tulis namamu di sini..."
+              autocomplete="off"
+            />
+          </div>
+
+          <button id="startBtn" class="btn btn-primary" type="button">
+            <span>🚀</span>
+            <span>Mulai Bermain</span>
+          </button>
+
+          <div class="mini-tips" aria-label="Petunjuk singkat">
+            <span class="tip-pill">1. Lihat petunjuk gambar</span>
+            <span class="tip-pill">2. Klik kata secara berurutan</span>
+            <span class="tip-pill">3. Ingat huruf kapital &amp; titik (.)</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. LAYAR PERMAINAN ==================== -->
+      <section id="gameScreen" class="screen" aria-live="polite">
+        <div class="game-header">
+          <div id="progressText" class="progress-pill">Soal 1 dari 10</div>
+          <div id="scorePill" class="score-pill">
+            <span>⭐</span>
+            <span id="starCountText">0 Bintang</span>
+          </div>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="10" aria-valuenow="1" id="progressBar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <div class="clue-card">
+          <span class="clue-label">🖼️ Petunjuk Gambar</span>
+          <div id="clueEmojis" class="clue-emojis" aria-hidden="true"></div>
+          <p id="clueCaption" class="clue-caption"></p>
+        </div>
+
+        <div class="zone-title">
+          <span>📝 Kotak Jawaban (Klik kata di sini untuk mengembalikan)</span>
+        </div>
+        <div id="answerZone" class="answer-zone" aria-label="Kotak jawaban kalimat"></div>
+
+        <div class="zone-title">
+          <span>🧩 Pilih Kata Acak (Klik berurutan ya!)</span>
+        </div>
+        <div id="wordBankZone" class="word-bank-zone" aria-label="Pilihan kata acak"></div>
+
+        <div class="controls-row">
+          <button id="clearBtn" class="btn btn-clear" type="button">
+            <span>🧹</span>
+            <span>Hapus Semua</span>
+          </button>
+          <button id="checkBtn" class="btn btn-check" type="button">
+            <span>✅</span>
+            <span>Cek Jawaban</span>
+          </button>
+        </div>
+
+        <div id="feedbackBox" class="feedback-box">
+          <p id="feedbackTitle" class="feedback-title"></p>
+          <p id="feedbackDetail" class="feedback-detail"></p>
+          <div id="sentencePreview" class="sentence-preview" style="display: none;"></div>
+          <button id="nextBtn" class="btn btn-next" type="button" style="display: none;">
+            <span id="nextBtnLabel">Soal Berikutnya</span>
+            <span>➡️</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ==================== 3. LAYAR AKHIR (SERTIFIKAT) ==================== -->
+      <section id="endScreen" class="screen">
+        <div class="certificate-frame">
+          <div class="cert-ribbon" aria-hidden="true">🏆</div>
+          <div class="cert-label">Sertifikat Kelulusan Mini</div>
+          <h2 class="cert-heading">Selamat, Juara Kalimat!</h2>
+          <p class="cert-sub">Sertifikat ini diberikan dengan bangga kepada:</p>
+          <div id="certStudentName" class="cert-student-name">Sahabat Hebat</div>
+
+          <div class="cert-stars-box">
+            <div id="certStarsTotal" class="cert-stars-number">⭐ 10 dari 10 Bintang</div>
+            <div id="certStarsIcons" class="cert-star-row" aria-hidden="true"></div>
+          </div>
+
+          <p id="certMessage" class="cert-message"></p>
+
+          <button id="playAgainBtn" class="btn btn-primary" type="button">
+            <span>🔄</span>
+            <span>Main Lagi</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==================== DATA SOAL (10 Kalimat SPO / SPOK Kelas 2 SD) ====================
+      // Kata pertama berhuruf kapital, kata terakhir diakhiri tanda titik (.)
+      const QUESTIONS = [
+        {
+          sentence: 'Budi membaca buku di perpustakaan.',
+          emojis: '👦 📖 🏫',
+          caption: 'Seorang anak laki-laki sedang membaca buku di ruang perpustakaan sekolah.'
+        },
+        {
+          sentence: 'Ibu memasak sayur di dapur.',
+          emojis: '👩‍🍳 🍲 🥦',
+          caption: 'Ibu sedang memasak sayur hangat di dapur.'
+        },
+        {
+          sentence: 'Kucing itu mengejar tikus kecil.',
+          emojis: '🐱 💨 🐭',
+          caption: 'Seekor kucing berlari mengejar tikus mungil.'
+        },
+        {
+          sentence: 'Rani menyiram bunga setiap pagi.',
+          emojis: '👧 🚿 🌸 ☀️',
+          caption: 'Rani merawat dan menyiram bunga di pagi hari yang cerah.'
+        },
+        {
+          sentence: 'Ayah mencuci mobil di halaman.',
+          emojis: '👨 🚗 💦 🏡',
+          caption: 'Ayah membersihkan mobil dengan air di halaman rumah.'
+        },
+        {
+          sentence: 'Siti menulis surat untuk nenek.',
+          emojis: '👧 ✏️ ✉️ 👵',
+          caption: 'Siti menulis surat penuh rindu untuk neneknya.'
+        },
+        {
+          sentence: 'Adik minum susu sebelum tidur.',
+          emojis: '👶 🥛 🌙 🛏️',
+          caption: 'Adik minum segelas susu hangat sebelum berangkat tidur malam.'
+        },
+        {
+          sentence: 'Dino bermain bola di lapangan.',
+          emojis: '👦 ⚽ 🥅 🌳',
+          caption: 'Dino menendang bola dengan gembira di lapangan.'
+        },
+        {
+          sentence: 'Burung pipit makan biji padi.',
+          emojis: '🐦 🌾 ✨',
+          caption: 'Seekor burung pipit sedang memakan butiran biji padi.'
+        },
+        {
+          sentence: 'Kakak menyapu lantai ruang tamu.',
+          emojis: '👧 🧹 🛋️ ✨',
+          caption: 'Kakak membantu membersihkan lantai ruang tamu agar bersih.'
+        }
+      ];
+
+      const PRAISE_MESSAGES = [
+        'Hebat!',
+        'Luar Biasa!',
+        'Pintar Sekali!',
+        'Keren Banget!',
+        'Jempol Dua!'
+      ];
+
+      // ==================== STATE PERMAINAN ====================
+      let studentName = 'Sahabat Hebat';
+      let currentIndex = 0;
+      let totalStars = 0;
+      let questionSolved = false;
+      let showCapitalHint = false;
+      let showPeriodHint = false;
+      let soundEnabled = true;
+
+      // Array objek kata: { id: number, text: string, colorIdx: number, isCapital: boolean, hasPeriod: boolean }
+      let bankWords = [];
+      let answerWords = [];
+
+      // ==================== WEB AUDIO API (EFEK SUARA SINTETIS) ====================
+      let audioCtx = null;
+
+      function ensureAudioContext() {
+        if (!soundEnabled) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function playClickSound(isSelect) {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        const startFreq = isSelect ? 520 : 420;
+        const endFreq = isSelect ? 760 : 300;
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.08);
+
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      }
+
+      function playSuccessSound() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        // Bunyi "Ting!" ceria bernada naik (C5 -> E5 -> G5 -> C6)
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + idx * 0.08;
+          const dur = idx === notes.length - 1 ? 0.38 : 0.14;
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.22, start + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        });
+      }
+
+      function playWrongSound() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        // Bunyi lembut yang ramah (dua nada turun halus)
+        const notes = [330, 262];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          const start = now + idx * 0.13;
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, start);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.9, start + 0.14);
+
+          gain.gain.setValueAtTime(0.15, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(start);
+          osc.stop(start + 0.18);
+        });
+      }
+
+      function playCelebrationFanfare() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const melody = [
+          { f: 523.25, t: 0, d: 0.12 },
+          { f: 659.25, t: 0.12, d: 0.12 },
+          { f: 783.99, t: 0.24, d: 0.12 },
+          { f: 1046.5, t: 0.36, d: 0.45 }
+        ];
+        melody.forEach((n) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.2, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      }
+
+      // ==================== ANIMASI KONFETI & BINTANG JATUH ====================
+      const canvas = document.getElementById('celebration-canvas');
+      const ctx2d = canvas.getContext('2d');
+      let particles = [];
+      let animFrameId = null;
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function drawStarShape(c, cx, cy, spikes, outerR, innerR) {
+        let rot = (Math.PI / 2) * 3;
+        const step = Math.PI / spikes;
+        c.beginPath();
+        c.moveTo(cx, cy - outerR);
+        for (let i = 0; i < spikes; i++) {
+          c.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+          rot += step;
+          c.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+          rot += step;
+        }
+        c.lineTo(cx, cy - outerR);
+        c.closePath();
+        c.fill();
+      }
+
+      function launchCelebration(count) {
+        const colors = ['#FFD43B', '#38BDF8', '#4ADE80', '#FB7185', '#C084FC', '#FFA94D'];
+        for (let i = 0; i < count; i++) {
+          const isStar = i % 3 === 0;
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: -20 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 4,
+            vy: 3 + Math.random() * 4.5,
+            size: isStar ? 9 + Math.random() * 6 : 7 + Math.random() * 7,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.16,
+            isStar: isStar,
+            alpha: 1
+          });
+        }
+        if (!animFrameId) {
+          animateParticles();
+        }
+      }
+
+      function animateParticles() {
+        ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.rot += p.vRot;
+
+          if (p.y > canvas.height - 60) {
+            p.alpha -= 0.04;
+          }
+
+          if (p.alpha <= 0 || p.y > canvas.height + 40) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          ctx2d.save();
+          ctx2d.globalAlpha = Math.max(0, p.alpha);
+          ctx2d.translate(p.x, p.y);
+          ctx2d.rotate(p.rot);
+          ctx2d.fillStyle = p.color;
+
+          if (p.isStar) {
+            drawStarShape(ctx2d, 0, 0, 5, p.size, p.size * 0.45);
+          } else {
+            ctx2d.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+          }
+
+          ctx2d.restore();
+        }
+
+        if (particles.length > 0) {
+          animFrameId = requestAnimationFrame(animateParticles);
+        } else {
+          animFrameId = null;
+          ctx2d.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      // ==================== ELEMEN DOM ====================
+      const startScreen = document.getElementById('startScreen');
+      const gameScreen = document.getElementById('gameScreen');
+      const endScreen = document.getElementById('endScreen');
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+
+      const studentNameInput = document.getElementById('studentNameInput');
+      const startBtn = document.getElementById('startBtn');
+
+      const progressText = document.getElementById('progressText');
+      const progressBar = document.getElementById('progressBar');
+      const progressFill = document.getElementById('progressFill');
+      const scorePill = document.getElementById('scorePill');
+      const starCountText = document.getElementById('starCountText');
+
+      const clueEmojis = document.getElementById('clueEmojis');
+      const clueCaption = document.getElementById('clueCaption');
+      const answerZone = document.getElementById('answerZone');
+      const wordBankZone = document.getElementById('wordBankZone');
+
+      const clearBtn = document.getElementById('clearBtn');
+      const checkBtn = document.getElementById('checkBtn');
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackDetail = document.getElementById('feedbackDetail');
+      const sentencePreview = document.getElementById('sentencePreview');
+      const nextBtn = document.getElementById('nextBtn');
+      const nextBtnLabel = document.getElementById('nextBtnLabel');
+
+      const certStudentName = document.getElementById('certStudentName');
+      const certStarsTotal = document.getElementById('certStarsTotal');
+      const certStarsIcons = document.getElementById('certStarsIcons');
+      const certMessage = document.getElementById('certMessage');
+      const playAgainBtn = document.getElementById('playAgainBtn');
+
+      // ==================== UTILITAS ====================
+      function showScreen(target) {
+        [startScreen, gameScreen, endScreen].forEach((s) => s.classList.remove('active'));
+        target.classList.add('active');
+      }
+
+      function shuffleWordsNotMatching(words) {
+        const copy = words.slice();
+        for (let attempt = 0; attempt < 10; attempt++) {
+          for (let i = copy.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const temp = copy[i];
+            copy[i] = copy[j];
+            copy[j] = temp;
+          }
+          const isSame = copy.every((item, idx) => item.text === words[idx].text);
+          if (!isSame) break;
+        }
+        return copy;
+      }
+
+      function createWordChip(wordObj, inAnswer) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'word-chip ' + (inAnswer ? 'in-answer' : 'chip-color-' + wordObj.colorIdx);
+        btn.textContent = wordObj.text;
+
+        // Tambahkan sorotan petunjuk jika jawaban sebelumnya salah
+        if (!questionSolved) {
+          if (showCapitalHint && wordObj.isCapital) {
+            btn.classList.add('hint-glow');
+            const badge = document.createElement('span');
+            badge.className = 'hint-badge';
+            badge.textContent = 'Awal (Kapital)';
+            btn.appendChild(badge);
+          } else if (showPeriodHint && wordObj.hasPeriod) {
+            btn.classList.add('hint-glow');
+            const badge = document.createElement('span');
+            badge.className = 'hint-badge';
+            badge.textContent = 'Akhir (Titik .)';
+            btn.appendChild(badge);
+          }
+        }
+
+        if (questionSolved && inAnswer) {
+          btn.disabled = true;
+        } else {
+          btn.addEventListener('click', () => {
+            if (questionSolved) return;
+            if (inAnswer) {
+              moveWordToBank(wordObj.id);
+            } else {
+              moveWordToAnswer(wordObj.id);
+            }
+          });
+        }
+
+        return btn;
+      }
+
+      function renderBoard() {
+        // Render Answer Zone
+        answerZone.innerHTML = '';
+        answerZone.classList.toggle('has-items', answerWords.length > 0);
+
+        if (answerWords.length === 0) {
+          const placeholder = document.createElement('span');
+          placeholder.className = 'answer-placeholder';
+          placeholder.textContent = 'Klik kartu kata di bawah untuk menyusun kalimatmu di sini...';
+          answerZone.appendChild(placeholder);
+        } else {
+          answerWords.forEach((wordObj) => {
+            answerZone.appendChild(createWordChip(wordObj, true));
+          });
+        }
+
+        // Render Word Bank Zone
+        wordBankZone.innerHTML = '';
+        if (bankWords.length === 0) {
+          const doneText = document.createElement('span');
+          doneText.className = 'answer-placeholder';
+          doneText.textContent = 'Semua kata sudah dipindahkan ke kotak jawaban!';
+          wordBankZone.appendChild(doneText);
+        } else {
+          bankWords.forEach((wordObj) => {
+            wordBankZone.appendChild(createWordChip(wordObj, false));
+          });
+        }
+
+        // Status tombol
+        clearBtn.disabled = questionSolved || answerWords.length === 0;
+        checkBtn.disabled = questionSolved || answerWords.length === 0;
+      }
+
+      function loadQuestion(index) {
+        const q = QUESTIONS[index];
+        questionSolved = false;
+        showCapitalHint = false;
+        showPeriodHint = false;
+
+        // Reset feedback & status kotak
+        answerZone.classList.remove('correct-state', 'wrong-state');
+        feedbackBox.classList.remove('show', 'success', 'error');
+        sentencePreview.style.display = 'none';
+        nextBtn.style.display = 'none';
+
+        // Update progres
+        const total = QUESTIONS.length;
+        progressText.textContent = `Soal ${index + 1} dari ${total}`;
+        progressBar.setAttribute('aria-valuenow', String(index + 1));
+        progressFill.style.width = `${((index + 1) / total) * 100}%`;
+        starCountText.textContent = `${totalStars} Bintang`;
+
+        // Petunjuk gambar
+        clueEmojis.textContent = q.emojis;
+        clueCaption.textContent = q.caption;
+
+        // Pecah kalimat menjadi kata-kata
+        const rawWords = q.sentence.split(' ');
+        const wordObjects = rawWords.map((word, idx) => ({
+          id: idx,
+          text: word,
+          colorIdx: idx % 5,
+          isCapital: idx === 0,
+          hasPeriod: idx === rawWords.length - 1
+        }));
+
+        bankWords = shuffleWordsNotMatching(wordObjects);
+        answerWords = [];
+        renderBoard();
+      }
+
+      function moveWordToAnswer(wordId) {
+        const idx = bankWords.findIndex((w) => w.id === wordId);
+        if (idx === -1) return;
+        const [word] = bankWords.splice(idx, 1);
+        answerWords.push(word);
+        answerZone.classList.remove('wrong-state');
+        playClickSound(true);
+        renderBoard();
+      }
+
+      function moveWordToBank(wordId) {
+        const idx = answerWords.findIndex((w) => w.id === wordId);
+        if (idx === -1) return;
+        const [word] = answerWords.splice(idx, 1);
+        bankWords.push(word);
+        answerZone.classList.remove('wrong-state');
+        playClickSound(false);
+        renderBoard();
+      }
+
+      function clearAnswer() {
+        if (questionSolved || answerWords.length === 0) return;
+        bankWords = bankWords.concat(answerWords);
+        answerWords = [];
+        answerZone.classList.remove('wrong-state');
+        playClickSound(false);
+        renderBoard();
+      }
+
+      function checkAnswer() {
+        if (questionSolved) return;
+
+        // Pastikan semua kata sudah disusun
+        if (bankWords.length > 0) {
+          playWrongSound();
+          answerZone.classList.remove('wrong-state');
+          void answerZone.offsetWidth;
+          answerZone.classList.add('wrong-state');
+
+          feedbackBox.className = 'feedback-box show error';
+          feedbackTitle.textContent = 'Masih ada kata yang tertinggal!';
+          feedbackDetail.textContent = 'Ayo pindahkan semua kartu kata ke kotak jawaban terlebih dahulu ya.';
+          sentencePreview.style.display = 'none';
+          nextBtn.style.display = 'none';
+          return;
+        }
+
+        const currentQ = QUESTIONS[currentIndex];
+        const userSentence = answerWords.map((w) => w.text).join(' ');
+
+        if (userSentence === currentQ.sentence) {
+          // JAWABAN BENAR
+          questionSolved = true;
+          showCapitalHint = false;
+          showPeriodHint = false;
+          totalStars += 1;
+
+          starCountText.textContent = `${totalStars} Bintang`;
+          scorePill.classList.add('bump');
+          setTimeout(() => scorePill.classList.remove('bump'), 300);
+
+          answerZone.classList.remove('wrong-state');
+          answerZone.classList.add('correct-state');
+          renderBoard();
+
+          const praise = PRAISE_MESSAGES[currentIndex % PRAISE_MESSAGES.length];
+          feedbackBox.className = 'feedback-box show success';
+          feedbackTitle.textContent = `🌟 ${praise}`;
+          feedbackDetail.textContent = 'Kamu berhasil menyusun kalimat dengan urutan dan tanda baca yang tepat!';
+          sentencePreview.textContent = `"${currentQ.sentence}"`;
+          sentencePreview.style.display = 'block';
+
+          nextBtnLabel.textContent = currentIndex === QUESTIONS.length - 1 ? 'Lihat Sertifikat' : 'Soal Berikutnya';
+          nextBtn.style.display = 'inline-flex';
+
+          playSuccessSound();
+          launchCelebration(55);
+        } else {
+          // JAWABAN SALAH -> Beri umpan balik ramah + petunjuk kecil
+          playWrongSound();
+          answerZone.classList.remove('wrong-state');
+          void answerZone.offsetWidth;
+          answerZone.classList.add('wrong-state');
+
+          const firstWordIsCapital = answerWords[0] && answerWords[0].isCapital;
+          const lastWordHasPeriod = answerWords[answerWords.length - 1] && answerWords[answerWords.length - 1].hasPeriod;
+
+          let hintText = '';
+          if (!firstWordIsCapital) {
+            showCapitalHint = true;
+            showPeriodHint = false;
+            hintText = 'Petunjuk: Kalimat selalu diawali kata berhuruf kapital (lihat kata yang disorot kuning ya!).';
+          } else if (!lastWordHasPeriod) {
+            showCapitalHint = false;
+            showPeriodHint = true;
+            hintText = 'Petunjuk: Kata pertamamu sudah benar! Sekarang perhatikan kata bertanda titik (.) untuk di paling akhir.';
+          } else {
+            showCapitalHint = true;
+            showPeriodHint = false;
+            hintText = 'Petunjuk: Kata awal dan akhir sudah pas! Coba cek lagi urutan kata di bagian tengahnya ya.';
+          }
+
+          renderBoard();
+
+          feedbackBox.className = 'feedback-box show error';
+          feedbackTitle.textContent = 'Ups, coba periksa lagi urutan katanya ya!';
+          feedbackDetail.textContent = hintText;
+          sentencePreview.style.display = 'none';
+          nextBtn.style.display = 'none';
+        }
+      }
+
+      function showCertificate() {
+        certStudentName.textContent = studentName;
+        certStarsTotal.textContent = `⭐ ${totalStars} dari ${QUESTIONS.length} Bintang`;
+        certStarsIcons.textContent = '⭐'.repeat(totalStars);
+
+        if (totalStars === QUESTIONS.length) {
+          certMessage.textContent =
+            'Luar biasa! Kamu menyelesaikan semua 10 kalimat dengan sangat teliti, mulai dari huruf kapital hingga tanda titik!';
+        } else {
+          certMessage.textContent =
+            'Hebat sekali! Kamu sudah berani berpetualang dan belajar menyusun kalimat sederhana dengan baik.';
+        }
+
+        showScreen(endScreen);
+        playCelebrationFanfare();
+        launchCelebration(85);
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      soundToggleBtn.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        soundIcon.textContent = soundEnabled ? '🔊' : '🔇';
+        soundLabel.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+        soundToggleBtn.setAttribute('aria-pressed', String(soundEnabled));
+        if (soundEnabled) {
+          playClickSound(true);
+        }
+      });
+
+      startBtn.addEventListener('click', () => {
+        const rawName = studentNameInput.value.trim();
+        studentName = rawName.length > 0 ? rawName : 'Sahabat Hebat';
+        currentIndex = 0;
+        totalStars = 0;
+        ensureAudioContext();
+        playClickSound(true);
+        loadQuestion(currentIndex);
+        showScreen(gameScreen);
+      });
+
+      studentNameInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          startBtn.click();
+        }
+      });
+
+      clearBtn.addEventListener('click', clearAnswer);
+      checkBtn.addEventListener('click', checkAnswer);
+
+      nextBtn.addEventListener('click', () => {
+        playClickSound(true);
+        if (currentIndex < QUESTIONS.length - 1) {
+          currentIndex += 1;
+          loadQuestion(currentIndex);
+        } else {
+          showCertificate();
+        }
+      });
+
+      playAgainBtn.addEventListener('click', () => {
+        playClickSound(true);
+        currentIndex = 0;
+        totalStars = 0;
+        loadQuestion(currentIndex);
+        showScreen(gameScreen);
+      });
+    })();
+  </script>
+</body>
+</html>
